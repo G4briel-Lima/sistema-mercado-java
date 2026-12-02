@@ -1,16 +1,16 @@
 package pagamento;
 
-public class pagamentoDinheiro implements FormaPagamento {
+public class PagamentoDinheiro implements FormaPagamento {
 
     private final double valorRecebido;
 
     // Construtor sobrecarregado: sem valor informado
-    public pagamentoDinheiro() {
+    public PagamentoDinheiro() {
         this(0);
     }
 
     // Construtor sobrecarregado: com o valor entregue pelo cliente
-    public pagamentoDinheiro(double valorRecebido) {
+    public PagamentoDinheiro(double valorRecebido) {
         if (valorRecebido < 0) {
             throw new IllegalArgumentException("O valor recebido não pode ser negativo.");
         }

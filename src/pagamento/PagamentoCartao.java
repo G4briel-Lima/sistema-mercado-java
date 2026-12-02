@@ -1,6 +1,6 @@
 package pagamento;
 
-public class pagamentoCartao implements FormaPagamento {
+public class PagamentoCartao implements FormaPagamento {
 
     public enum TipoCartao {
         DEBITO(0.00),
@@ -21,12 +21,12 @@ public class pagamentoCartao implements FormaPagamento {
     private final int parcelas;
 
     // Construtor sobrecarregado à vista
-    public pagamentoCartao(TipoCartao tipo) {
+    public PagamentoCartao(TipoCartao tipo) {
         this(tipo, 1);
     }
 
     // Construtor sobrecarregado com número de parcelas
-    public pagamentoCartao(TipoCartao tipo, int parcelas) {
+    public PagamentoCartao(TipoCartao tipo, int parcelas) {
         if (tipo == null) {
             throw new IllegalArgumentException("O tipo de cartão é obrigatório.");
         }
