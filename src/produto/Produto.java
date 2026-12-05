@@ -6,10 +6,22 @@ public abstract class Produto {
     private String nome;
     private double preco;
 
+    public Produto(String nome, double preco) {
+        this(0, nome, preco);
+    }
+
     public Produto(int id, String nome, double preco) {
         this.id = id;
         this.nome = nome;
         this.preco = preco;
+    }
+
+    public abstract void exibirInformacoes();
+
+    protected void exibirDadosComuns() {
+        System.out.println("Id: " + id);
+        System.out.println("Nome: " + nome);
+        System.out.println("Preco: " + preco);
     }
 
     public int getId() {
