@@ -11,12 +11,20 @@ public abstract class Produto {
     }
 
     public Produto(int id, String nome, double preco) {
-        this.id = id;
-        this.nome = nome;
-        this.preco = preco;
+        setId(id);
+        setNome(nome);
+        setPreco(preco);
     }
 
     public abstract void exibirInformacoes();
+
+    public void exibirInformacoes(boolean resumido) {
+        if (resumido) {
+            exibirDadosComuns();
+        } else {
+            exibirInformacoes();
+        }
+    }
 
     protected void exibirDadosComuns() {
         System.out.println("Id: " + id);
@@ -37,7 +45,10 @@ public abstract class Produto {
     }
 
     public void setNome(String nome) {
-        this.nome = nome;
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nome nao pode ser vazio");
+        }
+        this.nome = nome.trim();
     }
 
     public double getPreco() {
@@ -45,6 +56,9 @@ public abstract class Produto {
     }
 
     public void setPreco(double preco) {
+        if (preco < 0) {
+            throw new IllegalArgumentException("Preco nao pode ser negativo");
+        }
         this.preco = preco;
     }
 }

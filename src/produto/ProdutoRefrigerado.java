@@ -16,7 +16,7 @@ public class ProdutoRefrigerado extends ProdutoComValidade {
 
     public ProdutoRefrigerado(int id, String nome, double preco, LocalDate dataValidade, double temperaturaArmazenamento) {
         super(id, nome, preco, dataValidade);
-        this.temperaturaArmazenamento = temperaturaArmazenamento;
+        setTemperaturaArmazenamento(temperaturaArmazenamento);
     }
 
     @Override
@@ -32,6 +32,9 @@ public class ProdutoRefrigerado extends ProdutoComValidade {
     }
 
     public void setTemperaturaArmazenamento(double temperaturaArmazenamento) {
+        if (temperaturaArmazenamento < 0 || temperaturaArmazenamento > 10) {
+            throw new IllegalArgumentException("Temperatura deve ficar entre 0 e 10 graus");
+        }
         this.temperaturaArmazenamento = temperaturaArmazenamento;
     }
 }

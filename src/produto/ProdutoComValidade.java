@@ -16,7 +16,7 @@ public class ProdutoComValidade extends Produto {
 
     public ProdutoComValidade(int id, String nome, double preco, LocalDate dataValidade) {
         super(id, nome, preco);
-        this.dataValidade = dataValidade;
+        setDataValidade(dataValidade);
     }
 
     @Override
@@ -40,6 +40,9 @@ public class ProdutoComValidade extends Produto {
     }
 
     public void setDataValidade(LocalDate dataValidade) {
+        if (dataValidade != null && dataValidade.isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("Data de validade nao pode ser anterior a hoje");
+        }
         this.dataValidade = dataValidade;
     }
 }
