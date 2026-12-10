@@ -18,4 +18,12 @@ public class ItemVenda {
     public double getSubtotal() {
         return produto.getPreco() * quantidade;
     }
+
+    public Produto getProduto() {
+        return produto;
+    }
+
+    public int getQuantidade() {
+        return quantidade;
+    }
 }
