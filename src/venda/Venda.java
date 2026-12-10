@@ -1,5 +1,6 @@
 package venda;
 
+import estoque.Estoque;
 import estoque.OperacaoEstoque;
 import cliente.Cliente;
 import pagamento.FormaPagamento;
@@ -36,6 +37,10 @@ public class Venda {
             soma += item.getSubtotal();
         }
         return formaPagamento.calcularTotal(soma);
+    }
+
+    public void finalizar() {
+        finalizar(Estoque.getEstoque().getMovimentacao());
     }
 
     public void finalizar(OperacaoEstoque estoque) {

@@ -2,7 +2,7 @@ package estoque;
 
 import java.util.ArrayList;
 import java.util.Objects;
-import produtos.Produto;
+import produto.Produto;
 
 public final class Estoque {
     private static Estoque instancia;
@@ -28,6 +28,10 @@ public final class Estoque {
 
     private Estoque() {
         movimentacao = new MovimentacaoEstoque();
+    }
+
+    public MovimentacaoEstoque getMovimentacao() {
+        return movimentacao;
     }
 
 }

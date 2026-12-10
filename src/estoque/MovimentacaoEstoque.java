@@ -2,12 +2,23 @@ package estoque;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import produtos.Produto;
+import produto.Produto;
 
 public class MovimentacaoEstoque implements OperacaoEstoque {
     private HashMap<Integer, Integer> produtosArmazenados = new HashMap<>();
     private ArrayList<Produto> produtos = new ArrayList<>();
 
+    public MovimentacaoEstoque() {
+    }
+
+    public MovimentacaoEstoque(ArrayList<Produto> lista) {
+        if (lista == null) {
+            return;
+        }
+        for (Produto produto : lista) {
+            addProduto(produto);
+        }
+    }
 
     // Quantidades
     public int getQuantidadeById(int idProduto) {
@@ -27,7 +38,7 @@ public class MovimentacaoEstoque implements OperacaoEstoque {
 
         Integer quantidadeArmazenada = produtosArmazenados.get(idProduto);
         quantidadeArmazenada = quantidadeArmazenada + quantidade;
-        produtosArmazenados.replace(idProduto, - quantidadeArmazenada);
+        produtosArmazenados.replace(idProduto, quantidadeArmazenada);
     }
 
     public void removeQuantidadeById(int idProduto, int quantidade) {
@@ -44,7 +55,7 @@ public class MovimentacaoEstoque implements OperacaoEstoque {
         }
 
         quantidadeArmazenada = quantidadeArmazenada - quantidade;
-        produtosArmazenados.replace(idProduto, - quantidadeArmazenada);
+        produtosArmazenados.replace(idProduto, quantidadeArmazenada);
     }
     
     // Adicionar produto
@@ -60,7 +71,7 @@ public class MovimentacaoEstoque implements OperacaoEstoque {
     public ArrayList<Produto> getProdutosByName(String name) {
         ArrayList<Produto> produtosCompativeis = new ArrayList<>();
         for (Produto produto : produtos) {
-            if (produto.getName().contains(name)) {
+            if (produto.getNome().contains(name)) {
                 produtosCompativeis.add(produto);
             }
         }
