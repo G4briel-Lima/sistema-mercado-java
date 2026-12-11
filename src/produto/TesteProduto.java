@@ -2,6 +2,7 @@ package produto;
 
 import java.time.LocalDate;
 
+import cliente.CadastroCliente;
 import cliente.Cliente;
 
 public class TesteProduto {
@@ -112,5 +113,30 @@ public class TesteProduto {
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
+
+        System.out.println();
+        System.out.println("Cadastro de produtos:");
+        CadastroProduto cadastroProduto = new CadastroProduto();
+        cadastroProduto.cadastrar(new ProdutoSemValidade("Feijao", 8.00));
+        cadastroProduto.cadastrar(new ProdutoComValidade("Leite condensado", 5.00, LocalDate.of(2027, 5, 1)));
+        cadastroProduto.listar();
+
+        Produto encontrado = cadastroProduto.buscarPorNome("feijao").get(0);
+        System.out.println("Busca por nome: " + encontrado.getNome());
+        System.out.println("Busca por id: " + cadastroProduto.buscarPorId(1).getNome());
+
+        try {
+            cadastroProduto.cadastrar(new ProdutoSemValidade(1, "Arroz", 6.00));
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println();
+        System.out.println("Cadastro de clientes:");
+        CadastroCliente cadastroCliente = new CadastroCliente();
+        cadastroCliente.cadastrar(new Cliente("Ana", "11122233344", "11977776666"));
+        cadastroCliente.listar();
+        System.out.println("Busca por nome: " + cadastroCliente.buscarPorNome("ana").get(0).getNome());
+        System.out.println("Busca por CPF: " + cadastroCliente.buscarPorCpf("11122233344").getNome());
     }
 }
